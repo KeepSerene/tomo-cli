@@ -24,6 +24,12 @@ tomo
 
 **Requires Node.js 26.9.0 or newer.**
 
+## Screenshots
+
+|                                                                                          Focus                                                                                           |                                                              Break (paused)                                                               |                                                                                   Ending soon (paused)                                                                                   |
+| :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| ![Tomo CLI during an active focus session with a red ASCII countdown clock and draining progress bar](https://raw.githubusercontent.com/KeepSerene/tomo-cli/main/screenshots/focus.jpeg) | ![Tomo CLI paused during a green break session](https://raw.githubusercontent.com/KeepSerene/tomo-cli/main/screenshots/break-paused.jpeg) | ![Tomo CLI paused during the final 10 percent of a focus session highlighted in amber](https://raw.githubusercontent.com/KeepSerene/tomo-cli/main/screenshots/warning-focus-paused.jpeg) |
+
 ## Features
 
 - **Focus and break cycles** with configurable durations

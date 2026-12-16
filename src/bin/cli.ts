@@ -1,4 +1,4 @@
-#!/usr/bin/env -S node --disable-warning=ExperimentalWarning
+#!/usr/bin/env node
 
 /**
  * @copyright 2026 Dhrubajyoti Bhattacharjee
@@ -56,6 +56,18 @@ program
         `Tomo needs Node.js 26.9.0 or newer. You have ${process.versions.node}.`,
       );
     }
+
+    process.removeAllListeners("warning");
+    process.on("warning", (warning) => {
+      if (
+        warning.name === "ExperimentalWarning" &&
+        warning.message.includes("FFI")
+      ) {
+        return;
+      }
+
+      console.warn(warning);
+    });
 
     const { default: startApp } = await import("../ui/app.ts");
 

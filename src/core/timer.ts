@@ -88,6 +88,12 @@ export default class Timer {
   #pause() {
     this.stopTicking();
     this.#remainingMs = Math.max(0, this.#deadline - Date.now());
+
+    if (this.#remainingMs === 0) {
+      this.#complete();
+      return;
+    }
+
     this.#status = "paused";
     this.#options.onChange();
   }

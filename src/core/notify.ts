@@ -32,6 +32,7 @@ export default function notify(phase: "Focus" | "Break") {
     execFile(
       "powershell.exe",
       ["-NoProfile", "-NonInteractive", "-EncodedCommand", encoded],
+      { windowsHide: true },
       ignore,
     );
   }
