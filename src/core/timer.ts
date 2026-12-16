@@ -14,7 +14,7 @@ interface TimerOptions {
 }
 
 const TICK_MS = 200;
-const WARNING_RATIO = 0.1; // turn red when 10% of the session is left
+const WARNING_RATIO = 0.1; // warn the user when 10% of the session is left
 
 export default class Timer {
   #options: TimerOptions;
