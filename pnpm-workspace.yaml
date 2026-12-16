@@ -1,0 +1,3 @@
+minimumReleaseAge: 2880
+overrides:
+  "bun-ffi-structs>typescript:peer": "^5 || ^7"

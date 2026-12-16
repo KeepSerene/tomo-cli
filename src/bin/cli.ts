@@ -1,0 +1,56 @@
+#!/usr/bin/env -S node --disable-warning=ExperimentalWarning
+
+/**
+ * @copyright 2026 Dhrubajyoti Bhattacharjee
+ * @license Apache-2.0
+ */
+
+import pkg from "../../package.json" with { type: "json" };
+import { Command, InvalidArgumentError } from "commander";
+
+const toSeconds = (minutes: number) => Math.round(minutes * 60);
+
+function parseMinutes(value: string): number {
+  if (!/^\d*\.?\d+$/.test(value)) {
+    throw new InvalidArgumentError("Use a positive number, like 25 or 0.5.");
+  }
+
+  const mins = Number(value);
+
+  if (toSeconds(mins) < 1 || mins > 999) {
+    throw new InvalidArgumentError(
+      "Use a duration from 1 second to 999 minutes.",
+    );
+  }
+
+  return mins;
+}
+
+const program = new Command();
+
+program
+  .name("tomo")
+  .version(pkg.version)
+  .description("A zen Pomodoro companion for your terminal")
+  .option(
+    "-w, --work <minutes>",
+    "focus minutes (decimals allowed)",
+    parseMinutes,
+    25,
+  )
+  .option(
+    "-b, --break <minutes>",
+    "break minutes (decimals allowed)",
+    parseMinutes,
+    5,
+  )
+  .action(async (options: { work: number; break: number }) => {
+    const { default: startApp } = await import("../ui/app.ts");
+
+    await startApp({
+      workSeconds: toSeconds(options.work),
+      breakSeconds: toSeconds(options.break),
+    });
+  });
+
+await program.parseAsync();

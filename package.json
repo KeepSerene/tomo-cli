@@ -1,0 +1,57 @@
+{
+  "name": "tomo-cli",
+  "version": "1.0.0",
+  "description": "A zen Pomodoro companion for your terminal",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "node --disable-warning=ExperimentalWarning src/bin/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "prepack": "pnpm build",
+    "build": "tsc",
+    "start": "node --disable-warning=ExperimentalWarning dist/bin/cli.js"
+  },
+  "author": "Dhrubajyoti Bhattacharjee",
+  "keywords": [
+    "pomodoro",
+    "timer",
+    "cli",
+    "tui",
+    "productivity",
+    "opentui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KeepSerene/tomo-cli.git"
+  },
+  "homepage": "https://github.com/KeepSerene/tomo-cli#readme",
+  "bugs": {
+    "url": "https://github.com/KeepSerene/tomo-cli/issues"
+  },
+  "license": "Apache-2.0",
+  "bin": {
+    "tomo": "./dist/bin/cli.js"
+  },
+  "engines": {
+    "node": ">=26.9.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.29.0",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "@opentui/core": "0.9.17",
+    "@opentui/keymap": "0.9.17",
+    "commander": "15.1.0"
+  }
+}
