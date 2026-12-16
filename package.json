@@ -1,5 +1,5 @@
 {
-  "name": "tomo-cli",
+  "name": "@keepserene/tomo",
   "version": "1.0.0",
   "description": "A zen Pomodoro companion for your terminal",
   "files": [
@@ -9,7 +9,8 @@
     "dev": "node --disable-warning=ExperimentalWarning src/bin/cli.ts",
     "typecheck": "tsc --noEmit",
     "prepack": "pnpm build",
-    "build": "tsc",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "pnpm clean && tsc",
     "start": "node --disable-warning=ExperimentalWarning dist/bin/cli.js"
   },
   "author": "Dhrubajyoti Bhattacharjee",
@@ -19,7 +20,8 @@
     "cli",
     "tui",
     "productivity",
-    "opentui"
+    "opentui",
+    "terminal"
   ],
   "repository": {
     "type": "git",
@@ -31,7 +33,7 @@
   },
   "license": "Apache-2.0",
   "bin": {
-    "tomo": "./dist/bin/cli.js"
+    "tomo": "dist/bin/cli.js"
   },
   "engines": {
     "node": ">=26.9.0"
@@ -53,5 +55,8 @@
     "@opentui/core": "0.9.17",
     "@opentui/keymap": "0.9.17",
     "commander": "15.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

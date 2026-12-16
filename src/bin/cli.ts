@@ -8,6 +8,12 @@
 import pkg from "../../package.json" with { type: "json" };
 import { Command, InvalidArgumentError } from "commander";
 
+function isNodeSupported() {
+  const [major = 0, minor = 0] = process.versions.node.split(".").map(Number);
+
+  return major > 26 || (major === 26 && minor >= 9);
+}
+
 const toSeconds = (minutes: number) => Math.round(minutes * 60);
 
 function parseMinutes(value: string): number {
@@ -45,6 +51,12 @@ program
     5,
   )
   .action(async (options: { work: number; break: number }) => {
+    if (!isNodeSupported()) {
+      program.error(
+        `Tomo needs Node.js 26.9.0 or newer. You have ${process.versions.node}.`,
+      );
+    }
+
     const { default: startApp } = await import("../ui/app.ts");
 
     await startApp({

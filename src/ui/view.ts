@@ -30,7 +30,8 @@ export default function createView(renderer: CliRenderer) {
     const phaseColor = phase === "Focus" ? COLORS.primary : COLORS.secondary;
     const color = timer.isEndingSoon() ? COLORS.warning : phaseColor;
 
-    title.content = timer.getStatus() === "paused" ? "Paused" : phase;
+    title.content =
+      timer.getStatus() === "paused" ? `${phase} (paused)` : phase;
     title.fg = color;
     clock.text = formatTime(timer.getRemainingSeconds());
     clock.color = color;
